@@ -1,5 +1,7 @@
 package java_advanced.linked_lists;
 
+// package java_advanced.linked_lists;
+
 class Node {
     int value;
     Node next;
@@ -43,6 +45,62 @@ public class ll {
         return;
     }
 
+    static void deleteStart() {
+        if (head == null) {
+            System.out.println("Empty Linked List");
+            return;
+        }
+
+        if (head.next == null) {
+            head = head.next;
+            System.out.println("The Linked List has been emptied");
+            return;
+        }
+
+        head = head.next;
+        return;
+    }
+
+    static void deleteTail() {
+        if (head == null) {
+            System.out.println("Empty Linked List");
+            return;
+        }
+
+        if (head.next == null) {
+            head = head.next;
+            System.out.println("The Linked List has been emptied");
+            return;
+        }
+
+        Node prevNode = head;
+        Node currNode = prevNode.next;
+
+        while (currNode.next != null) {
+            prevNode = prevNode.next;
+            currNode = currNode.next;
+        }
+
+        prevNode.next = null;
+        return;
+    }
+
+    static int lenOfLinkedList() {
+        Node currNode = head;
+
+        if (currNode == null) {
+            System.out.println("Empty Linked List Length: 0");
+            return 0;
+        }
+        int count = 0;
+
+        while (currNode != null) {
+            count++;
+            currNode = currNode.next;
+        }
+        return count;
+    }
+
     static void printLinkedList() {
         Node curr = head;
 
@@ -50,7 +108,7 @@ public class ll {
             System.out.print(curr.value + " --> ");
             curr = curr.next;
         }
-        System.out.print(" null ");
+        System.out.println(" null ");
     }
 
     public static void main(String[] args) {
@@ -59,6 +117,18 @@ public class ll {
         ll.insertAtStart(45);
         ll.insertAtEnd(67);
         ll.printLinkedList();
+        System.out.println("Length of the linked list: " + ll.lenOfLinkedList());
+
+        ll.deleteStart();
+        ll.insertAtEnd(56);
+        ll.insertAtStart(78);
+        ll.printLinkedList();
+        System.out.println("Length of the linked list: " + ll.lenOfLinkedList());
+        ll.deleteStart();
+        ll.deleteStart();
+        ll.deleteStart();
+        ;
+        System.out.println("Length of the linked list: " + ll.lenOfLinkedList());
     }
 
 }
